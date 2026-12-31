@@ -1,0 +1,93 @@
+// @/components/ui/SideBarMenu/SideBarMenu.module.scss
+
+@use "@/styles/shared" as *;
+
+.menu {
+  width: 100%;
+  color: $color-white;
+  @include mq(lg) {
+    color: rgba($color: $color-text, $alpha: .8);
+    background-color: $color-white;
+  }
+}
+
+.list {
+  & > li {
+    border-top: 1px solid rgba($color: $color-white, $alpha: .5);
+    &:first-child {
+      border-top: unset;
+    }
+  }
+}
+
+.group {
+  &[data-open="true"] {
+    & .arrow {
+      transform: rotate(135deg);
+    }
+  }
+}
+
+.trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.25rem 1rem;
+  font-weight: 700;
+  text-align: left;
+  background-color: transparent;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}
+
+.arrow {
+  flex-shrink: 0;
+  width: .5rem;
+  height: .5rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 400ms ease;
+}
+
+.panel {
+  height: 0;
+  overflow: hidden;
+}
+
+.childList {
+  margin: 0;
+  padding: 0 0 .5rem 1rem;
+  & > li {
+    border-top: 1px dotted rgba($color: $color-white, $alpha: .5);
+    & > a {
+      display: block;
+      padding: .75rem 1rem;
+      &:hover {
+        background-color: rgba($color: $color-black, $alpha: .2);
+      }
+      &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -2px;
+      }
+    }
+  }
+}
+
+.directLink {
+  display: block;
+  padding: 1rem;
+  font-weight: 700;
+  &:hover {
+    background-color: rgba($color: $color-black, $alpha: .1);
+  }
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}

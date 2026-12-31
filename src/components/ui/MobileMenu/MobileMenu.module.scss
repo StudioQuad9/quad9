@@ -1,0 +1,37 @@
+// @/components/ui/MobileMenu/MobileMenu.module.scss
+
+@use "@/styles/shared" as *;
+
+.mobileMenu {
+  width: 100%;
+  max-width: 36rem;
+  margin: 6rem auto 2rem;
+  padding-inline: $gutter;
+  color: $color-white;
+
+  & .subMenu {
+    // メニューの第一階層の罫線 メニュー全体の上下の罫線
+    border-top: var(--menu-border);
+    border-bottom: var(--menu-border);
+    & > li {
+      border-bottom: 0;
+      & + li {
+        // メニューの第一階層の罫線 メニューのアイテムを区切る罫線
+        border-top: var(--menu-border);
+      }
+    }
+  }
+  // 第二階層の罫線は、こちらのSCSSで操作する。
+  // @/components/ui/AccordionMenu/AccordionMenu.module.scss
+
+
+  & .directLink {
+    display: block;
+    padding: 1.25rem 1rem;
+    font-weight: 700;
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+  }
+}

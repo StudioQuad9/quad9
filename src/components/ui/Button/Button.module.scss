@@ -1,0 +1,40 @@
+// @/components/ui/Button/Button.module.scss
+
+@use "@/styles/shared" as *;
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .5rem;
+  min-width: 8rem;
+  padding: 1rem ;
+  font-family: var(--gothic);
+  font-weight: 700;
+  color: $color-white;
+  background-color: $color-black;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 
+    translate 200ms ease,
+    box-shadow 400ms ease,
+    opacity 600ms ease;
+  &:hover:not(:disabled) {
+    translate: 0 -3px;
+    box-shadow: 0px 2px 5px rgba($color: $color-black, $alpha: .7);
+  }
+  &:focus-visible {
+    outline: 3px solid rgba($color: red, $alpha: .5);
+    outline-offset: 4px;
+  }
+  &:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover:not(:disabled) {
+      translate: none;
+    }
+  }
+}

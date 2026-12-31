@@ -1,0 +1,44 @@
+// @/components/ui/Modal/Modal.module.scss
+
+@use "@/styles/shared" as *;
+
+.modal {
+  display: grid;
+  position: fixed;
+  inset: 0;
+  background-color: rgba($color: $color-black, $alpha: .97);
+  z-index: 100;
+
+  // DOM常駐・クラス切り替え型
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;  
+  transform: translateY(-30px);
+  transition: opacity .5s ease,
+              visibility 0s linear .5s,
+              transform .5s ease;
+  // メニューの内容があふれた際にスクロールができる設定
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  &.isOpen {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity .5s ease,
+                visibility 0s linear 0s,
+                transform .5s ease;
+  }
+  & > .modalBtn {
+    display: grid;
+    place-content: center;
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    font-size: .7rem;
+    color: $color-white;
+    & > .cross {
+      margin: 0 auto;
+    }
+  }
+}

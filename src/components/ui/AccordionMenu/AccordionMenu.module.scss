@@ -1,0 +1,64 @@
+// @/components/ui/AccordionMenu/AccordionMenu.module.scss
+
+@use "@/styles/shared" as *;
+
+.group {
+  border-bottom: 1px solid currentColor;
+  & .trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.25rem 1rem;
+    font-weight: 700;
+    text-align: left;
+    border: 0;
+    background-color: transparent;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -2px;
+    }
+    & .arrow {
+      flex-shrink: 0;
+      width: .5rem;
+      height: .5rem;
+      border-top: 2px solid ;
+      border-right: 2px solid ;
+      transform: rotate(45deg);
+      transition: transform 300ms ease;
+    }
+  }
+  &[data-open="true"] {
+    & .trigger .arrow {
+      transform: rotate(135deg);
+    }
+  }
+  & .panel {
+    height: 0;
+    overflow: hidden;
+    & .childList {
+      margin: 0;
+      padding: 0 1rem .75rem 1.75rem;
+      list-style: none;
+      // メニューの第二階層の罫線は、こちらのSCSSで操作する。
+      & > li {
+        border-top: var(--menu-border);
+        & > a {
+          display: block;
+          padding-block: .75rem;
+          &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: -2px;
+          }
+        }
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .trigger .arrow {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+// @/components/ui/BtnToggle/BtnToggle.module.scss
+
+@use "@/styles/shared" as *;
+
+.btn {
+  color: var(--btn-color, $color-white);
+  background-color: var(--btn-bgcolor, $color-black);
+}

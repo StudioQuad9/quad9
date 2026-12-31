@@ -1,0 +1,134 @@
+// @/components/ui/PrivacyPolicyContent/PrivacyPolicyContent.module.scss
+
+@use "@/styles/shared/" as *;
+
+.privacyPage {
+  color: $color-text;
+}
+
+.headingOne {
+  margin:1.75rem 0 0;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: center;
+  color: $color-primary;
+  @include mq(md) {
+    font-size: 1.75rem;
+  }
+}
+
+.headingTwo {
+  margin: 2.5rem 0 .5rem;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: $color-primary;
+  @include mq(md) {
+    font-size: 1.5rem;
+  }
+}
+
+.headingThree{
+  margin: 1.25rem 0 .5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: $color-primary;
+  @include mq(md) {
+    font-size: 1.2rem;
+  }
+}
+
+.heading {
+  @include tume;
+  margin: 1.5rem 0 .25rem;
+  font-size: .9rem;
+  font-weight: 700;
+  color: $color-primary;
+  &.marginBottmZero {
+    margin-bottom: 0;
+  }
+  &.marginTop {
+    margin-top: 2rem;
+  }
+}
+
+.body {
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.note {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background-color: rgba($color: $color-black, $alpha: .05);
+  border: 1px solid rgba($color: $color-black, $alpha: .1);
+}
+
+.dl {
+  margin-top: 1rem;
+  border-top: 1px solid rgba($color: $color-black, $alpha: .15);
+}
+
+.dlRow {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: .75rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid rgba($color: $color-black, $alpha: .15);
+  @include mq(md) {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  &.wide {
+    grid-template-columns: minmax(0, 1fr);
+    @include mq(md) {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+  }
+  & > dt {
+    @include tume;
+    font-weight: 700;
+    color: rgba($color: $color-black, $alpha: .8);
+  }
+  & > dd {
+    @include tume;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.75;
+  }
+}
+
+.list {
+  & > li {
+    position: relative;
+    padding-left: 1em;
+    &:not(:first-child) {
+      margin-top: .5rem;
+    }
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      content: "⚫︎";
+      color: rgba($color: $color-black, $alpha: .7);
+      font-size: 1em;
+    }
+  }
+  &.line > li::before {
+    content: "ー";
+  }
+}
+
+.item {
+  & + & {
+    margin-top: .5rem;
+  }
+}
+
+.pdfLink {
+  color: $color-primary;
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+}

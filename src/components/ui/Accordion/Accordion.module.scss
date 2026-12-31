@@ -1,0 +1,67 @@
+// @/components/ui/Accordion/Accordion.module.scss
+
+@use "@/styles/shared" as *;
+
+.accordion {
+  width: 100%;
+  color: $color-text;
+  border-bottom: 1px solid rgba($color: $color-black, $alpha: .3);
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.question {
+  & .trigger {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.25rem 0;
+    border: 0;
+    background-color: transparent;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: left;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
+    }
+    & .arrow {
+      flex-shrink: 0;
+      width: .5rem;
+      height: .5rem;
+      margin-left: .25rem;
+      border-top: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 400ms ease;
+    }
+  }
+}
+
+// 矢印の方向を変えるためあえてここに記述している。
+.accordion {
+  &[data-open="true"] {
+    & .arrow {
+      transform: rotate(135deg);
+    }
+  }  
+}
+
+.answer {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  & .answerInner {
+    padding: 0 0 1.5rem 1.75rem;
+    line-height: 1.75;
+    & > p {
+      margin: 0;
+    }
+    & > p + p {
+      margin-top: .5rem;
+    }
+  }
+}

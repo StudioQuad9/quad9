@@ -1,0 +1,42 @@
+// @/components/Header/Header.module.scss
+
+@use "@/styles/shared" as *;
+
+.headerNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: $header-height;
+  padding-left: 15px;
+  color: rgba($color: $color-black, $alpha: .7);
+  background-color: $color-white;
+  border-bottom: 1px solid $color-black;
+  @include mq(lg) {
+    padding: 0 5%;
+  }
+
+  & .logo {
+    flex-shrink: 0; // 0：要素を縮ませない。
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  & .menuButton {
+    display: grid;
+    place-content: center;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    color: rgba($color: $color-white, $alpha: .7);
+    background-color: rgba($color: $color-black, $alpha: .8);
+    @include mq(lg) {
+      display: none;
+    }
+  }
+  
+  & .pcMenu {
+    display: none;
+    @include mq(lg) {
+      display: block;
+    }
+  }
+}

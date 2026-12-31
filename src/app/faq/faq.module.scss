@@ -1,0 +1,25 @@
+// @/app/faq/faq.module.scss
+
+@use "@/styles/shared" as *;
+
+.cards {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  & > .infoCard {
+    padding: 1.25rem 1rem;
+    text-align: center;
+    border: 1px solid rgba($color: $color-primary, $alpha: .5);
+    border-radius: 10px;
+    & > h3 {
+      margin-bottom: .75rem;
+    }
+  }
+}
+
+.hogehoge {
+  // background-color: red;
+  & > .trigger {
+    background-color: bisque;
+  }
+}

@@ -1,0 +1,50 @@
+// @/app/side-bar-menu-sample/side-bar-menu-sample.module.scss
+
+@use "@/styles/shared" as *;
+
+.sidebarLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  margin-top: 2rem;
+  @include mq(lg) {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 3rem;
+  }
+  & > .sideBarMenu {
+    display: none;
+    @include mq(lg) {
+      display: block;
+      position: sticky;
+      top: 50px;
+    }
+  }
+  & > .contents {
+    & > section {
+      display: flex;
+      flex-direction: column;
+      height:90vh;
+      margin-bottom: 3rem;    
+      & > h2 {
+        padding-bottom: .5rem;
+        border-bottom: 1px solid rgba($color: $color-black, $alpha: .5);
+      }
+      & > .wrapper {
+        flex: 1;
+        display: grid;
+        place-content: center;
+        min-height: 0;
+        background-color: rgba($color: $color-accent, $alpha: .2);
+        & > p {
+          text-align: center;
+        }
+      }
+    }
+  }
+}
+
+& .headingOne {
+  margin-bottom: 1.5rem;
+  line-height: 1;
+  text-align: center;
+}

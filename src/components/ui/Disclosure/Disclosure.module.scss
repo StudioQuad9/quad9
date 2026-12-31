@@ -1,0 +1,102 @@
+// @/components/ui/Disclosure/Disclosure.module.scss
+
+@use "@/styles/shared" as *;
+
+// 共通の設定
+.disclosure {
+  & .triggerBtn {
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+    }
+  }
+
+  & .panel {
+    height: 0;
+    overflow: hidden;
+    & .content {
+      line-height: 1.75;
+      & > p + p {
+          margin-top: .75rem;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .triggerBtn .arrow {
+      transition: none;
+    }
+  }
+}
+
+// lineの設定
+.disclosure.line {
+  border-bottom: 1px solid rgba($color: $color-black, $alpha: .3);
+  & .triggerBtn {
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;      
+    font-weight: 700;
+    padding: 1.25rem 0;
+    & .arrow {
+      flex-shrink: 0;
+      width: .5rem;
+      height: .5rem;
+      border-top: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      transform: rotate(135deg);      
+      transition: transform 300ms ease;
+    }        
+  }
+  & .content {
+    padding: 0 0 1.5rem;
+  }
+  &[data-open="true"] {
+    & .triggerBtn .arrow {
+      transform: rotate(-45deg);
+    }
+  }  
+}
+
+
+// cardの設定
+.disclosure.card {
+  & .triggerBtn {
+    position: relative;
+    padding: 1rem 0 1.75rem;
+    justify-content: center;
+    background-color: rgba($color: $color-black, $alpha: .1);
+    border-radius: 10px;
+    & .eyeCatch {
+      position: absolute;
+      content: "";
+      top: 60%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: .75rem;
+      font-weight: 700;
+      color: rgba($color: $color-black, $alpha: .7);
+    }
+  }
+  & .content {
+    @include tume;
+    padding: 1rem;
+    text-align: justify;
+  }
+}
+
+// textの設定
+.disclosure.text {
+  & .triggerBtn {
+    justify-content: flex-start;
+    padding: .75rem 0;
+    text-decoration: underline;
+    text-underline-offset: .25rem;
+  }
+  & .content {
+    padding: .5rem 0 1rem;
+  }
+}

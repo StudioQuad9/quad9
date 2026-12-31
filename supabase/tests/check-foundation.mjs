@@ -1,0 +1,51 @@
+// Run in a temporary test environment with @electric-sql/pglite installed.
+import { PGlite } from "@electric-sql/pglite";
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+
+const db = new PGlite();
+await db.exec(`
+  create role anon; create role authenticated;
+  create schema auth;
+  create table auth.users (id uuid primary key);
+  create function auth.uid() returns uuid language sql stable as
+    $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+  grant usage on schema auth, public to anon, authenticated;
+  grant execute on function auth.uid() to anon, authenticated;
+`);
+const migration = async (name) => db.exec(await readFile(new URL(`../migrations/${name}`, import.meta.url), "utf8"));
+await migration("20261112010000_create_articles.sql");
+await migration("20261112030000_single_featured.sql");
+const admin = "11111111-1111-4111-8111-111111111111";
+const other = "22222222-2222-4222-8222-222222222222";
+await db.exec(`insert into auth.users values ('${admin}'), ('${other}');
+  insert into public.article_admins(user_id) values ('${admin}'), ('${other}');`);
+await db.query("select set_config('request.jwt.claim.sub', $1, false)", [admin]);
+await db.exec("set role authenticated");
+const content = { title: "既存記事", heading: "", body: "本文", bodyFormat: "markdown" };
+const before = (await db.query("insert into public.articles(slug,content,metadata) values ('existing',$1,$2) returning *", [content, { featured: true }])).rows[0];
+await db.query("select public.publish_article($1,$2)", [before.id, before.revision]);
+const publicBefore = (await db.query("select * from public.article_publications")).rows;
+await db.exec("reset role");
+await migration("20261118010000_article_types.sql");
+assert.deepEqual((await db.query("select * from public.articles where id=$1", [before.id])).rows[0], before);
+assert.deepEqual((await db.query("select * from public.article_publications")).rows, publicBefore);
+await db.exec("set role authenticated");
+const notice = (await db.query("insert into public.articles(slug,type,content,metadata) values ('notice','notice',$1,$2) returning *", [content, { venue: "大阪" }])).rows[0];
+await db.query("select public.publish_article($1,$2)", [notice.id, notice.revision]);
+assert.equal((await db.query("select type from public.article_publications where article_id=$1", [notice.id])).rows[0].type, "notice");
+await db.query("update public.articles set content=jsonb_set(content,'{body}','\"編集後\"') where id=$1", [notice.id]);
+assert.equal((await db.query("select content->>'body' body from public.article_publications where article_id=$1", [notice.id])).rows[0].body, "本文");
+await assert.rejects(db.query("select public.publish_article($1,$2)", [notice.id, notice.revision]), (error) => error.code === "40001");
+await assert.rejects(db.query("insert into public.articles(slug,type) values ('invalid','bad type')"), (error) => error.code === "23514");
+await db.query("select set_config('request.jwt.claim.sub', $1, false)", [other]);
+assert.equal((await db.query("select id from public.articles where id=$1", [notice.id])).rows.length, 0);
+await assert.rejects(db.query("select public.publish_article($1,$2)", [notice.id, 2]), (error) => error.code === "P0002");
+await db.query("select set_config('request.jwt.claim.sub', $1, false)", [admin]);
+await db.query("select public.unpublish_article($1)", [notice.id]);
+assert.equal((await db.query("select id from public.articles where id=$1", [notice.id])).rows.length, 1);
+await db.exec("reset role; set role anon");
+await assert.rejects(db.query("select * from public.articles"), (error) => error.code === "42501");
+assert.equal((await db.query("select * from public.article_publications")).rows.length, 1);
+console.log("PASS: existing data unchanged; notice publish/edit/unpublish; revision and permission checks preserved");
+await db.close();

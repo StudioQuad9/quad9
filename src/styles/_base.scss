@@ -1,0 +1,96 @@
+// @/styles/_base.scss
+
+@use "./shared/" as *;
+
+/* 共通部分 */
+// var(--gothic)、var(--mincho)、これらの変数名はlayout.jsで定義したもの。
+:root {
+  font-size: 93.75%; // 15px ÷ 16px ＝ 0.9375 15px = 1remとなる
+  --gothic: var(--ff-gothic), sans-serif;
+  --mincho: var(--ff-mincho), serif;  
+  --gothic-en: var(--font-gothic-en), sans-serif;
+  --mincho-en: var(--font-mincho-en), serif;
+  --menu-border: 1px solid #{rgba($color-white, .5)};
+}
+
+html {
+  scroll-behavior: smooth;
+  // scroll-padding-top: calc(70px + 40px);
+  // @include mq(lg) {
+  //   scroll-padding-top: calc(#{$headerHeight} + 10px);
+  // }  
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--gothic);
+  color: $color-text;
+  background-color: $color-white;
+  overflow-x: hidden;
+  & > .site-main {
+    flex: 1;
+    min-width: 0;
+    overflow: clip;
+  }
+}
+
+.inner {
+  @include content-width(
+    $max-width: $content-width,
+    $gutter: $gutter
+  );
+  margin-top: 1.5rem;
+  &.wide {
+    @include content-width(
+      $gutter: calc($gutter * 1.25)
+    );
+  }
+  &.narrow {
+    @include content-width(
+      $gutter: calc($gutter * .75)
+    );
+  }
+  @include mq(md) {
+    margin-top: 2rem;
+  }
+  @include mq(lg) {
+    margin-top: 2.5rem;
+  } 
+}
+
+.item {
+  margin-block: 1.5rem;
+}
+
+.img-wrapper {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  & > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  &.isPortrait {
+    aspect-ratio: 2 / 3;
+  }
+  &.isSquare {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.line-color {
+  border-top: 1px solid rgba($color: $color-white, $alpha: .5);
+}
+
+.is-sample-content {
+  display: grid;
+  place-content: center;
+  height: 60vh;
+  margin: 1rem 0 3rem;
+  color: rgba($color: $color-black, $alpha: .6);
+  background-color: rgba($color: $color-accent, $alpha: .1);
+}

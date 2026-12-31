@@ -1,0 +1,85 @@
+// @/app/formatUI/formatUI.module.scss
+
+@use "@/styles/shared" as *;
+
+.formatUI {
+  position: relative;
+  padding-block: 3rem;
+  & .headingOne {
+    margin-bottom: 1.5rem;
+    line-height: 1;
+  }
+  & .list {
+    margin-block: 1.5rem;
+  }
+  & .link {
+    display: inline-block;
+    margin-bottom: 3rem;
+  }
+  & .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+}
+
+.wrapper {
+  position: relative;
+  & .details {
+    position: absolute;
+    top: 0;
+    right: 0;
+    & .heading {
+      margin-top: 0;
+      border: unset;
+    }
+  }
+}
+
+.faqGroup {
+  margin-top: 2rem;
+  padding: .5rem 1.5rem;
+  background-color: $color-white;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgba($color: $color-black, $alpha: .2);
+}
+
+.sidebarLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  margin-top: 2rem;
+  @include mq(lg) {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 3rem;
+  }
+  & > .sideBarMenu {
+    display: none;
+    @include mq(lg) {
+      display: block;
+      position: sticky;
+      top: 50px;
+    }
+  }
+  & > .contents {
+    & > section {
+      height: 50vh;
+      & > h2 {
+        margin: 0 0 20px;
+        padding-top: 25px;
+        font-size: 3rem;
+      }
+      & > p {
+        text-align: center;
+      }
+    }
+  }
+}
+
+.buttonExample {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}

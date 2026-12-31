@@ -1,0 +1,17 @@
+// @/app/privacy/privacy.module.scss
+
+@use "@/styles/shared" as *;
+
+.privacyPage {
+  margin: 0 auto;
+  max-width: 800px;
+  background-color: $color-white;
+  padding: 2rem;
+  @include mq(md) {
+    padding: 3rem 6rem;
+  }
+}
+
+.back {
+  color: $color-blue-dark;
+}

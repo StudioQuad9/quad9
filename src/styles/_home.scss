@@ -1,0 +1,38 @@
+// @/styles/home.scss
+
+@use "./shared/" as *;
+
+.two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  @include mq(lg) {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+    gap: 3rem;
+  }
+  
+  & > aside {
+    position: sticky;
+    top: $header-height;
+    // top: 0;
+    align-self: start;
+    min-width: 0;
+  }
+
+  & .sample-page {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    min-width: 0;
+    margin-bottom: 4rem;
+    &__content {
+      display: grid;
+      place-content: center;
+      height: 60vh;
+      margin-top: 1rem;
+      color: rgba($color: $color-black, $alpha: .6);
+      background-color: rgba($color: $color-accent, $alpha: .1);
+    }
+  }
+}
