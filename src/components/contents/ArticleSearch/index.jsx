@@ -1,20 +1,19 @@
-// @/components/contents/DramaSearch/index.jsx
+// @/components/contents/ArticleSearch/index.jsx
 
-import { getRequestInsightKey } from "next/dist/shared/lib/request-insights";
-import styles from "./DramaSearch.module.scss";
+import styles from "./ArticleSearch.module.scss";
 
-export default function DramaSearch({
+export default function ArticleSearch({
   genres,
   searchText,
   setSearchText,
   selectedGenre,
   setSelectedGenre,
 }) {
-  const inputSearchWord = (e) => {
+  const handleInputSearchWord = (e) => {
     setSearchText(e.target.value)
   };
   
-  const selectedGenreName = (e) => {
+  const handleSelectedGenreName = (e) => {
     setSelectedGenre(e.target.value)
   };
   
@@ -25,18 +24,16 @@ export default function DramaSearch({
         <input 
           type="search"
           value={searchText}
-          placeholder="サイト内検索"
-          onChange={inputSearchWord}
+          placeholder="記事を検索"
+          onChange={handleInputSearchWord}
         />
       </label>
 
       <label htmlFor="" className={styles.field}>
         <span>ジャンル</span>
-        <select 
-          name="" 
-          id=""
+        <select
           value={selectedGenre}
-          onChange={selectedGenreName}
+          onChange={handleSelectedGenreName}
         >
           <option value="all">全て</option> 
           {

@@ -40,7 +40,7 @@
   background-color: transparent;
   cursor: pointer;
   &:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid $color-red;
     outline-offset: -2px;
   }
 }
@@ -72,7 +72,7 @@
         background-color: rgba($color: $color-black, $alpha: .2);
       }
       &:focus-visible {
-        outline: 2px solid currentColor;
+        outline: 2px solid $color-red;
         outline-offset: -2px;
       }
     }
@@ -87,7 +87,7 @@
     background-color: rgba($color: $color-black, $alpha: .1);
   }
   &:focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid $color-red;
     outline-offset: -2px;
   }
 }

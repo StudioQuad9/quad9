@@ -1,4 +1,4 @@
-// @/components/contents/DramaDetail/DramaDetail.module.scss
+// @/components/contents/ArticleDetail/index.jsx
 
 @use "@/styles/shared" as *;
 
@@ -52,12 +52,12 @@
   }
 }
 
-.reviewTitle {
+.catchCopy {
   margin-top: 20px;
   color: $color-white;
 }
 
-.review {
+.body {
   margin: 20px 0 0;
   color: $color-white;
   line-height: 1.6;
@@ -79,4 +79,24 @@
   max-height: 480px;
   object-fit: contain;
   margin: 0 auto 20px;
+}
+
+.page {
+  width: 100%;
+  max-width: 800px;
+  max-height: none;
+  margin: 2rem auto 4rem;
+  padding: 0;
+  overflow: visible;
+  background-color: $color-white;
+  & .title,
+  & .information,
+  & .catchCopy,
+  & .body {
+    color: $color-black;
+  }
+  & .body a {
+    color: $color-black;
+    text-decoration: underline;
+  }
 }

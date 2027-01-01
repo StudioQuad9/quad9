@@ -1,3 +1,5 @@
+// @/app/components/admin/FeaturedStatus/page.jsx
+
 "use client";
 
 import { useEffect, useState } from "react";

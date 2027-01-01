@@ -116,7 +116,7 @@ export default function AdminAccess() {
         `}
         aria-labelledby="admin-title"
       >
-        <p className={styles.eyebrow}>Drama Archive</p>
+        <p className={styles.eyebrow}>Blog Archive</p>
         <h1 id="admin-title">記事管理</h1>
         {
           access.status === "checking" && 

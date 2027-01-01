@@ -121,7 +121,7 @@ export default function PrivacyPolicyContent() {
           </dd>
         </div>
       </dl>
-      <div class={`${styles.heading} ${styles.marginTop}`}>
+      <div className={`${styles.heading} ${styles.marginTop}`}>
         【本人確認方法】
       </div>
       <dl className={styles.dl}>
@@ -157,7 +157,7 @@ export default function PrivacyPolicyContent() {
           </dd>
         </div>
       </dl>
-      <div class={`${styles.heading} ${styles.marginBottmZero}`}>
+      <div className={`${styles.heading} ${styles.marginBottmZero}`}>
         【手数料の徴収方法】
       </div>
       <p className={styles.body}>
@@ -197,7 +197,7 @@ export default function PrivacyPolicyContent() {
       <p className={styles.body}>
         当社は、受託業務および印刷通販業務を主とした事業活動を通じてお預かりした個人情報を次に示す利用目的の達成に必要な範囲内で取扱います。
       </p>
-      <div class={`${styles.heading} ${styles.marginBottmZero}`}>
+      <div className={`${styles.heading} ${styles.marginBottmZero}`}>
         【直接書面以外取得の個人情報】
       </div>
       <dl className={styles.dl}>
@@ -206,7 +206,7 @@ export default function PrivacyPolicyContent() {
           <dd>お客様から受託を受けた印刷業務の遂行およびこれらに係る連絡</dd>
         </div>
       </dl>
-      <div class={`${styles.heading} ${styles.marginBottmZero}`}>
+      <div className={`${styles.heading} ${styles.marginBottmZero}`}>
         【保有個人データ】
       </div>
       <dl className={styles.dl}>

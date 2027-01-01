@@ -1,4 +1,5 @@
-// Common manuscript fields. Project-specific fields are supplied by the definition.
+// @/lib/articles/article-form.mjs
+
 export function emptyArticleContent() {
   return { title: "", heading: "", body: "", bodyFormat: "markdown" };
 }
@@ -28,11 +29,8 @@ export function formToArticle(form, original, fieldsToMetadata, articleType) {
 
 export function hasFormChanges(form, savedForm) {
   // 入力内容はJSONで扱える値で構成されており、オブジェクトのキーの並び順は比較に影響しない。
-  const keys = new Set([
-    ...Object.keys(form), 
-    ...Object.keys(savedForm)
-  ]);
-  
+  const keys = new Set([...Object.keys(form), ...Object.keys(savedForm)]);
+
   return [...keys].some(
     (key) => JSON.stringify(form[key]) !== JSON.stringify(savedForm[key]),
   );

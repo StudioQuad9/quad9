@@ -1,12 +1,13 @@
-import DramaArchive from "@/components/contents/DramaArchive";
-import { publicationToDrama } from "@/features/drama/publication.mjs";
+// @/src/config/article-publication.js
 
-// Public presentation is a project choice, separate from the common DB reader.
+import ArticleArchive from "@/components/contents/ArticleArchive";
+import { publicationToArticle } from "@/lib/articles/blog-publication.mjs" ;
+
 const articlePublication = {
   title: "Web Foundation",
-  List: DramaArchive,
-  toPublic: publicationToDrama,
-  listProp: "dramas",
+  List: ArticleArchive,
+  toPublic: publicationToArticle,
+  listProp: "articles",
   about: "共通UI部品と、記事の投稿・管理・公開機能を備えたWEB制作の雛形です。",
 };
 

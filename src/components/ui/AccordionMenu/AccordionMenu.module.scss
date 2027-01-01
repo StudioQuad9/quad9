@@ -17,7 +17,7 @@
     background-color: transparent;
     cursor: pointer;
     &:focus-visible {
-      outline: 2px solid currentColor;
+      outline: 2px solid $color-red;
       outline-offset: -2px;
     }
     & .arrow {
@@ -49,7 +49,7 @@
           display: block;
           padding-block: .75rem;
           &:focus-visible {
-            outline: 2px solid currentColor;
+            outline: 2px solid $color-red;
             outline-offset: -2px;
           }
         }

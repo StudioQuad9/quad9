@@ -1,0 +1,9 @@
+// @/components/contents/ArticleArchive/ArticleArchive.module.scss
+
+@use "@/styles/shared" as *;
+
+.archive {
+  display: grid;
+  gap: 0;
+  margin-bottom: 1rem;
+}

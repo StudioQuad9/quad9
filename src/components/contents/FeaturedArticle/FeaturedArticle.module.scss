@@ -1,0 +1,61 @@
+// @/components/cotents/FeaturedArticle/FeaturedArticle.module.scss
+
+@use "@/styles/shared" as *;
+
+.section {
+  min-width: 0;
+}
+
+.featured {
+  position: relative;
+}
+
+.visual {
+  position: relative;
+  z-index: 0;
+  // グローバルの画像ラッパーを
+  // Featuredだけ3:2へ変更する
+  & > :global(.img-wrapper) {
+    aspect-ratio: 3 / 2;
+    @include mq(md) {
+      aspect-ratio: 16 / 9;
+    }
+  }
+}
+
+.body {
+  padding-block: 1rem;
+}
+
+.title {
+  margin: 0;
+  & > button {
+    display: block;
+    padding: 0;
+    font-size: clamp(1.3rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: $color-black;
+    border: 0;
+  }
+  &:focus-visible {
+    outline: 2px solid $color-red;
+    outline-offset: 4px;
+  }
+}
+
+.catchCopy {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.date {
+  display: block;
+  margin-top: 8px;
+  font-size: .9rem;
+}
+
+.categories {
+  margin-top: 4px;
+  font-size: .9rem;
+}

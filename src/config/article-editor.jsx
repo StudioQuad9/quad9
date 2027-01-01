@@ -1,20 +1,19 @@
 "use client";
 
-import definition from "@/features/drama/definition.mjs";
-import DramaFields from "@/features/drama/DramaFields";
-import ArticleImages from "@/features/drama/ArticleImages";
-import DramaDetail from "@/components/contents/DramaDetail";
+import definition from "@/lib/articles/blog-definition.mjs";
+import BlogFields from "@/components/admin/BlogFields";
+import ArticleImages from "@/components/admin/ArticleImages";
+import ArticleDetail from "@/components/contents/ArticleDetail";
 
-function DramaPreview({ article }) {
-  return <DramaDetail drama={article} />;
+function BlogPreview({ article }) {
+  return <ArticleDetail article={article} />;
 }
 
-// Replace these project-specific parts when creating a separate new site.
 const articleEditor = {
   definition,
-  ExtraFields: DramaFields,
+  ExtraFields: BlogFields,
   MediaFields: ArticleImages,
-  Detail: DramaPreview,
+  Detail: BlogPreview,
 };
 
 export default articleEditor;

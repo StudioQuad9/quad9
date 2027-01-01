@@ -427,7 +427,6 @@ export default function DraftWorkspace({
 
           <p id="body-help">見出しは「## 見出し」、強調は「**強調**」と書けます。文章だけでも保存できます。</p>
 
-          {/* このpropsの実体は DramaFields.jsx です。 */}
           {
             ExtraFields &&
               <ExtraFields
